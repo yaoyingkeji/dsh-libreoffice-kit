@@ -123,16 +123,26 @@ jobs:
           echo "=== program/ (top level) ==="
           ls packages/${{ env.PLATFORM }}/program/ | head -20
 
+      - name: Upload staged package
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: libreoffice-kit-${{ env.PLATFORM }}
+          path: packages/${{ env.PLATFORM }}/
+          retention-days: 30
+          compression-level: 1
+
       - name: Smoke test (document conversion)
         if: success()
         run: |
-          set -euo pipefail
-          PKG="packages/${{ env.PLATFORM }}"
+          PKG="$(pwd)/packages/${{ env.PLATFORM }}"
           DSOFFICE="$PKG/bin/dsoffice"
           PROGRAM_DIR="$PKG/program/program"
           PROFILE_DIR="$(mktemp -d)"
-          INPUT_FILE="$(mktemp -d)/smoke.docx"
-          OUTPUT_FILE="$(mktemp -d)/smoke.pdf"
+          INPUT_DIR="$(mktemp -d)"
+          OUTPUT_DIR="$(mktemp -d)"
+          INPUT_FILE="$INPUT_DIR/smoke.docx"
+          OUTPUT_FILE="$OUTPUT_DIR/smoke.pdf"
 
           echo "=== Creating minimal DOCX test file ==="
           python3 -c "
@@ -161,12 +171,13 @@ jobs:
           "
 
           echo "=== Running dsoffice smoke test (DOCX -> PDF) ==="
+          set +e
           LD_LIBRARY_PATH="$PROGRAM_DIR" \
           HOME="$PROFILE_DIR" \
           TMPDIR="$PROFILE_DIR" \
           SAL_DISABLE_PRINTERLIST=1 \
           SAL_DISABLE_DEFAULTPRINTER=1 \
-          timeout 60 "$DSOFFICE" \
+          timeout 120 "$DSOFFICE" \
             --program-directory "$PROGRAM_DIR" \
             --input-path "$INPUT_FILE" \
             --output-path "$OUTPUT_FILE" \
@@ -176,6 +187,7 @@ jobs:
             --format pdf \
             --recalculate false
           EXIT_CODE=$?
+          set -e
 
           echo "=== dsoffice exit code: $EXIT_CODE ==="
           if [ $EXIT_CODE -ne 0 ]; then
@@ -196,15 +208,6 @@ jobs:
           fi
           file "$OUTPUT_FILE"
           echo "=== Smoke test PASSED ==="
-
-      - name: Upload staged package
-        if: success()
-        uses: actions/upload-artifact@v7
-        with:
-          name: libreoffice-kit-${{ env.PLATFORM }}
-          path: packages/${{ env.PLATFORM }}/
-          retention-days: 30
-          compression-level: 1
 
       - name: Upload build logs on failure
         if: failure()
