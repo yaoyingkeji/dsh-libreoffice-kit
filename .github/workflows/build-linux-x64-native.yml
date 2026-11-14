@@ -220,7 +220,7 @@ jobs:
             .build/native-${{ env.PLATFORM }}/dsh-build-identity.json
           retention-days: 7
 
-      - name: Create GitHub Release
+      - name: Create or update GitHub Release
         if: success()
         run: |
           TAG="libreoffice-kit-v0.2.3-linux-x64"
@@ -228,11 +228,15 @@ jobs:
           tar czf "$TARBALL" -C packages/${{ env.PLATFORM }} .
           SHA256=$(sha256sum "$TARBALL" | cut -d' ' -f1)
           echo "SHA256: $SHA256"
-          gh release create "$TAG" "$TARBALL" \
-            --title "libreoffice-kit 0.2.3 linux-x64-glibc" \
-            --notes-file RELEASE.md \
-            --target libreoffice-kit-0.2.3-linux-x64
-          # Append SHA256 as a release asset
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, updating assets..."
+            gh release upload "$TAG" "$TARBALL" --clobber
+          else
+            gh release create "$TAG" "$TARBALL" \
+              --title "libreoffice-kit 0.2.3 linux-x64-glibc" \
+              --notes-file RELEASE.md \
+              --target libreoffice-kit-0.2.3-linux-x64
+          fi
           echo "$SHA256  $TARBALL" > checksums.txt
           gh release upload "$TAG" checksums.txt --clobber
         env:
