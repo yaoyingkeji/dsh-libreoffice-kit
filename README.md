@@ -1,3 +1,12 @@
+https://www.npmjs.com/package/@deepseek-ai/libreoffice-kit
+
+官方0.2.4 的NPM仓库已经支持 原生引擎libreoffice-kit-linux-x64 
+<img width="1396" height="804" alt="image" src="https://github.com/user-attachments/assets/b27411ac-6110-45fd-b5ff-47f0b6c08afc" />
+
+
+官方公开的仓库版本没有跟进
+https://github.com/deepseek-ai/dsh-libreoffice-kit
+
 ---
 description: "Font-friendly Office-to-PDF conversion in Node.js, with prebuilt LibreOffice engines."
 kind: "package-library"
