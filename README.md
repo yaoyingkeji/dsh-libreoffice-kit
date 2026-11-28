@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ---
 
-## Branch Notes: libreoffice-kit-0.2.3-linux-x64
+## Branch Notes: libreoffice-kit-linux-x64
 
 ### Overview
 

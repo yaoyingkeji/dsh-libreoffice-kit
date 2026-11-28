@@ -235,7 +235,7 @@ jobs:
             gh release create "$TAG" "$TARBALL" \
               --title "libreoffice-kit 0.2.3 linux-x64-glibc" \
               --notes-file RELEASE.md \
-              --target libreoffice-kit-0.2.3-linux-x64
+              --target libreoffice-kit-linux-x64
           fi
           echo "$SHA256  $TARBALL" > checksums.txt
           gh release upload "$TAG" checksums.txt --clobber

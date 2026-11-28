@@ -8,7 +8,7 @@ kind: "package-library"
 
 ---
 
-## 分支说明：libreoffice-kit-0.2.3-linux-x64
+## 分支说明：libreoffice-kit-linux-x64
 
 ### 概述
 
