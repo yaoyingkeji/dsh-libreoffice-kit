@@ -1,3 +1,7 @@
+
+官方0.2.4已经支持原生LINUX引擎，本仓库不在维护
+具体见https://github.com/deepseek-ai/deepseek-harness/discussions/13159
+
 https://www.npmjs.com/package/@deepseek-ai/libreoffice-kit
 
 官方0.2.4 的NPM仓库已经支持 原生引擎libreoffice-kit-linux-x64 
